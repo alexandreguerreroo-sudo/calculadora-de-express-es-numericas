@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Calculadora de Expressões</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+        }
+        input {
+            padding: 12px;
+            width: 85%;
+            font-size: 16px;
+            margin-bottom: 15px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            text-align: center;
+        }
+        input:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 90%;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #resultado {
+            margin-top: 25px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #28a745;
+            min-height: 30px;
+        }
+        .dica {
+            font-size: 12px;
+            color: #666;
+            margin-top: 15px;
+            text-align: left;
+            background: #eee;
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Calculadora de Expressões</h2>
+    <p>Digite a expressão usando (), [] ou {}</p>
+    
+    <input type="text" id="expressao" placeholder="Ex: 100 - {20 + [5 * (8 - 3)] / 5}">
+    <br>
+    <button onclick="calcular()">Calcular Resultado</button>
+    
+    <div id="resultado"></div>
+
+    <div class="dica">
+        <strong>Sinais aceitos:</strong><br>
+        • Soma: <code>+</code> | Subtração: <code>-</code><br>
+        • Multiplicação: <code>*</code> ou <code>x</code><br>
+        • Divisão: <code>/</code> ou <code>÷</code><br>
+        • Símbolos: <code>( )</code> , <code>[ ]</code> , <code>{ }</code>
+    </div>
+</div>
+
+<script>
+function calcular() {
+    const input = document.getElementById('expressao').value;
+    const campoResultado = document.getElementById('resultado');
+    
+    try {
+        // 1. Limpa espaços extras
+        let conta = input.trim();
+
+        // 2. Padroniza multiplicação (x) e divisão (÷)
+        conta = conta.replace(/x/g, '*').replace(/÷/g, '/');
+
+        // 3. Converte Chaves {} e Colchetes [] em Parênteses () para o JavaScript entender
+        conta = conta.replace(/\{/g, '(').replace(/\}/g, ')');
+        conta = conta.replace(/\[/g, '(').replace(/\]/g, ')');
+
+        // 4. Executa o cálculo respeitando a ordem matemática dos parênteses
+        const resultadoFinal = eval(conta);
+        
+        if (resultadoFinal !== undefined && !isNaN(resultadoFinal)) {
+            campoResultado.style.color = "#28a745"; // Verde para sucesso
+            campoResultado.innerHTML = `Resultado: ${resultadoFinal}`;
+        } else {
+            campoResultado.style.color = "#dc3545"; // Vermelho para erro
+            campoResultado.innerHTML = "Expressão inválida.";
+        }
+    } catch (error) {
+        campoResultado.style.color = "#dc3545";
+        campoResultado.innerHTML = "Erro de sinais! Verifique se fechou tudo.";
+    }
+}
+</script>
+
+</body>
+</html>
